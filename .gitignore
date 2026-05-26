@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Electron build output
+dist/
+release/
+out/
+*.exe
+*.msi
+*.blockmap
+*.asar
+
+# Logs and caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.cache/
+.vite/
+
+# Local environment
+.env
+.env.*
+
+# Editors and OS files
+.idea/
+.vscode/
+.trae/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep only README-style Markdown docs
+*.md
+!README.md
+!README.*.md
+!**/README.md
+!**/README.*.md
+!**/READ.md

@@ -1,0 +1,51 @@
+{
+  "name": "conchport",
+  "version": "0.1.0",
+  "description": "Windows port occupancy diagnostic and cleanup tool.",
+  "author": "ConchPort",
+  "main": "src/main/main.js",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir --win",
+    "build": "electron-builder --win",
+    "build:cn": "node scripts/build-cn.js",
+    "build:icon": "node scripts/build-icon.mjs"
+  },
+  "build": {
+    "appId": "com.conchport.windows",
+    "productName": "ConchPort",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "sharp": "^0.33.5",
+    "to-ico": "^1.1.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["sharp"]
+  }
+}
