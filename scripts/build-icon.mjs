@@ -13,7 +13,7 @@ const svg = await readFile(svgPath);
 const pngBuffers = await Promise.all(
   sizes.map((size) =>
     sharp(svg, { density: 384 })
-      .resize(size, size, { fit: "contain", background: { r: 238, g: 244, b: 252, alpha: 1 } })
+      .resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png()
       .toBuffer(),
   ),
